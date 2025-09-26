@@ -1,5 +1,6 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -21,7 +22,7 @@
             display: flex;
             align-items: center;
             padding: 1rem;
-            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
             z-index: 1000;
         }
 
@@ -60,7 +61,7 @@
             text-align: center;
             background-image: url('https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/Path_vrskbv.png');
             background-size: cover;
-            
+
             height: 100%;
             width: 100%;
             z-index: 1;
@@ -135,18 +136,18 @@
             height: auto;
         }
 
-        .about-content h1{
-            color:#3d0200;
+        .about-content h1 {
+            color: #3d0200;
             font-size: 36px;
             margin-bottom: 20px;
         }
 
-        .about-content p{
+        .about-content p {
             font-size: 16px;
         }
-        
-        .about-content h3{
-            color:#ff5b54;
+
+        .about-content h3 {
+            color: #ff5b54;
             font-size: 24px;
             margin-top: 20px;
         }
@@ -170,6 +171,7 @@
             flex-direction: column;
             align-items: center;
         }
+
         .benefit-bg {
             background-color: #eadad9;
             border-radius: 42px;
@@ -207,7 +209,7 @@
             background-color: #3d0200;
             overflow: hidden;
         }
-            
+
         .eligibility-container {
             display: flex;
             padding: 80px;
@@ -242,7 +244,7 @@
             color: #ff5b54;
             margin-bottom: 30px;
         }
-        
+
         .eligibility-content ul {
             display: flex;
             flex-direction: column;
@@ -250,7 +252,7 @@
             height: auto;
             margin-bottom: 40px;
         }
-        
+
         .eligibility-content ul li {
             color: #ffffff;
             margin-bottom: 15px;
@@ -304,7 +306,9 @@
             transition: background-color 0.3s ease;
         }
 
-        
+        /*.faq-question:hover {
+            background-color: #f5ece1;
+        }*/
 
         .faq-question::after {
             content: '';
@@ -326,6 +330,19 @@
 
         .faq-item.active .faq-question::after {
             transform: rotate(180deg);
+        }
+
+        .faq-answer {
+            padding: 0 1.5rem;
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height 0.3s ease, padding 0.3s ease;
+            background-color: #fff;
+        }
+
+        .faq-item.active .faq-answer {
+            padding: 1rem 1.5rem;
+            max-height: 200px;
         }
 
         .contact-form {
@@ -376,8 +393,8 @@
 
         .step.inactive {
             background-color: #fff;
-            color:#3d0200 ;
-             
+            color: #3d0200;
+
         }
 
         .step-line {
@@ -428,6 +445,22 @@
             color: #999;
         }
 
+        .form-input.error {
+            border-color: #dc3545;
+            box-shadow: 0 0 0 0.2rem rgba(220, 53, 69, 0.25);
+        }
+
+        .error-message {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+            display: none;
+        }
+
+        .form-group.error .error-message {
+            display: block;
+        }
+
         .next-button {
             background-color: #ff5b54;
             color: black;
@@ -455,7 +488,7 @@
             transform: translateY(0);
             box-shadow: 0 2px 4px rgba(61, 2, 0, 0.3);
         }
-       
+
         .copyright {
             background-color: #38111c;
             color: white;
@@ -469,68 +502,69 @@
         }
     </style>
 </head>
+
 <body>
     <section class="hero">
         <div class="hero-content">
-            <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/position2_logo_fgqa3w.png" class="header-logo"/>
+            <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/position2_logo_fgqa3w.png" class="header-logo" />
             <h1>A new avenue of mental health monitoring</h1>
             <p>Join the Health Rhythms Study</p>
             <div>
-            <button class="join-button">JOIN NOW</button>
+                <button class="join-button">JOIN NOW</button>
             </div>
         </div>
     </section>
     <section class="about">
         <div class="about-content">
-        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/position2_logo_image_divlmv.png"/>
-        <h1>What's the Health Rhythms Study?</h1>
-        <p>The Health Rhythms study is designed to monitor participants and establish a baseline for mental health. Therapy is not a complete answer, and its monitoring can be sporadic.
+            <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/position2_logo_image_divlmv.png" />
+            <h1>What's the Health Rhythms Study?</h1>
+            <p>The Health Rhythms study is designed to monitor participants and establish a baseline for mental health. Therapy is not a complete answer, and its monitoring can be sporadic.
 
-            Health Rhythms is a way to keep track of factors that impact mental health, and to create a new way to diagnose and aid people with depression, and other ailments</p>
+                Health Rhythms is a way to keep track of factors that impact mental health, and to create a new way to diagnose and aid people with depression, and other ailments</p>
             <h3>The Benefits of participating</h3>
             <ul class="benefits-list">
                 <div class="benefit-item">
                     <div class="benefit-bg">
-                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991974/monitoring_kfnyn3.png" class="benefit-icon"/>
+                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991974/monitoring_kfnyn3.png" class="benefit-icon" />
                     </div>
                     <p class="benefit-text">Round-the-clock monitoring</p>
                 </div>
                 <div class="benefit-item">
                     <div class="benefit-bg">
-                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/Regular_check-ins_via_the_app_yopfk3.png" class="benefit-icon"/>
+                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/Regular_check-ins_via_the_app_yopfk3.png" class="benefit-icon" />
                     </div>
                     <p class="benefit-text">Regular check-ins via app</p>
                 </div>
                 <div class="benefit-item">
                     <div class="benefit-bg">
-                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/Weekly_surveys_and_checks_lbfuta.png" class="benefit-icon"/>
+                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/Weekly_surveys_and_checks_lbfuta.png" class="benefit-icon" />
                     </div>
                     <p class="benefit-text">Weekly surveys and checks</p>
                 </div>
                 <div class="benefit-item">
                     <div class="benefit-bg">
-                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991974/monitoring_kfnyn3.png" class="benefit-icon"/>
+                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991974/monitoring_kfnyn3.png" class="benefit-icon" />
                     </div>
                     <p class="benefit-text">Available on all mobile platforms</p>
                 </div>
                 <div class="benefit-item">
                     <div class="benefit-bg">
-                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991974/monitoring_kfnyn3.png" class="benefit-icon"/>
+                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991974/monitoring_kfnyn3.png" class="benefit-icon" />
                     </div>
                     <p class="benefit-text">Medical grade encryption</p>
                 </div>
                 <div class="benefit-item">
                     <div class="benefit-bg">
-                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991974/Personalized_results_thcyqv.png" class="benefit-icon"/>
+                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991974/Personalized_results_thcyqv.png" class="benefit-icon" />
                     </div>
                     <p class="benefit-text">Personalized results</p>
                 </div>
             </ul>
             <button class="join-study-button">JOIN THE STUDY TODAY</button>
-    </div>
-    <div class="about-content-mobile">
-        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/mobile_image_wwttel.png" class="mobile-image"/>
-    </div>
+        </div>
+        <div class="about-content-mobile">
+            <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/mobile_image_wwttel.png" class="mobile-image" />
+        </div>
     </section>
     <section class="eligibility">
         <div class="eligibility-container">
@@ -546,43 +580,53 @@
                     <li>Self-diagnosed with depression</li>
                     <li>Own a smartphone(IOS 15/Android 11 or higher)</li>
                 </ul>
-                <button class="join-study-button">JOIN THE STUDY TODAY</button>
+                <button class="join-study-button">Join the Study Today</button>
             </div>
         </div>
     </section>
-    
+
     <section class="faq">
         <div class="faq-container">
             <h2>FAQs</h2>
             <div class="faq-item">
                 <div class="faq-question">What is the duration of the HealthRhythms study?</div>
+                <div class="faq-answer">The Health Rhythms study runs for 6 months, during which participants will be monitored continuously through the mobile app.</div>
             </div>
             <div class="faq-item">
                 <div class="faq-question">What can I expect from the study?</div>
+                <div class="faq-answer">You can expect regular check-ins, weekly surveys, personalized insights about your mental health patterns, and access to a supportive community of participants.</div>
             </div>
             <div class="faq-item">
                 <div class="faq-question">Why should I participate?</div>
+                <div class="faq-answer">Participation helps advance mental health research and provides you with valuable insights into your own mental health patterns, potentially leading to better self-awareness and management strategies.</div>
             </div>
             <div class="faq-item">
                 <div class="faq-question">What do I need to participate in the study?</div>
+                <div class="faq-answer">You need a smartphone (iOS 15 or Android 11 or higher), internet connection, and must meet the eligibility criteria including being 18+ years old and a US resident.</div>
             </div>
             <div class="faq-item">
                 <div class="faq-question">What can I expect when I participate?</div>
+                <div class="faq-answer">You'll download our app, complete initial assessments, receive daily check-ins, participate in weekly surveys, and get personalized reports about your mental health patterns.</div>
             </div>
             <div class="faq-item">
                 <div class="faq-question">Are there risks involved in participating in this study?</div>
+                <div class="faq-answer">The study involves minimal risk. The main considerations are time commitment and potential privacy concerns, which we address through medical-grade encryption and strict data protection protocols.</div>
             </div>
             <div class="faq-item">
                 <div class="faq-question">When will I see the results of my participation?</div>
+                <div class="faq-answer">You'll receive weekly personalized reports throughout the study, with a comprehensive final report at the end of the 6-month period.</div>
             </div>
             <div class="faq-item">
                 <div class="faq-question">How secure is my data while participating in this study?</div>
+                <div class="faq-answer">Your data is protected with medical-grade encryption, stored on secure servers, and only accessible to authorized research personnel. We follow HIPAA guidelines and maintain strict confidentiality.</div>
             </div>
             <div class="faq-item">
                 <div class="faq-question">Is there compensation for participating in the study?</div>
+                <div class="faq-answer">Yes, participants receive compensation of $50 upon completion of the study, plus access to personalized mental health insights and reports.</div>
             </div>
             <div class="faq-item">
                 <div class="faq-question">What information will be tracked by the app?</div>
+                <div class="faq-answer">The app tracks mood patterns, sleep quality, activity levels, app usage patterns, and responses to daily check-ins and weekly surveys. All data collection is transparent and you can opt out at any time.</div>
             </div>
         </div>
     </section>
@@ -590,7 +634,7 @@
     <section class="contact-form">
         <div class="form-container">
             <h2>Join the Health Rhythms study today</h2>
-            
+
             <!-- Step Indicators -->
             <div class="step-indicators">
                 <div class="step active">1</div>
@@ -605,13 +649,15 @@
                         <label class="form-label" for="firstName">
                             First Name <span class="required">*</span>
                         </label>
-                        <input type="text" id="firstName" name="firstName" class="form-input">
+                        <input type="text" id="firstName" name="firstName" class="form-input" required>
+                        <div class="error-message" id="firstName-error">First name is required</div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="lastName">
                             Last Name <span class="required">*</span>
                         </label>
-                        <input type="text" id="lastName" name="lastName" class="form-input">
+                        <input type="text" id="lastName" name="lastName" class="form-input" required>
+                        <div class="error-message" id="lastName-error">Last name is required</div>
                     </div>
                 </div>
 
@@ -620,13 +666,15 @@
                         <label class="form-label" for="phone">
                             Phone <span class="required">*</span>
                         </label>
-                        <input type="tel" id="phone" name="phone" class="form-input">
+                        <input type="tel" id="phone" name="phone" class="form-input" required>
+                        <div class="error-message" id="phone-error">Valid phone number is required</div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="email">
                             Email Address <span class="required">*</span>
                         </label>
-                        <input type="email" id="email" name="email" class="form-input">
+                        <input type="email" id="email" name="email" class="form-input" required>
+                        <div class="error-message" id="email-error">Valid email address is required</div>
                     </div>
                 </div>
 
@@ -635,19 +683,19 @@
                         <label class="form-label" for="phone2">
                             Phone <span class="required">*</span>
                         </label>
-                        <input type="tel" id="phone2" name="phone2" class="form-input">
+                        <input type="tel" id="phone2" name="phone2" class="form-input" required>
+                        <div class="error-message" id="phone2-error">Valid phone number is required</div>
                     </div>
                     <div class="form-group">
                         <label class="form-label" for="email2">
                             Email Address <span class="required">*</span>
                         </label>
-                        <input type="email" id="email2" name="email2" class="form-input">
+                        <input type="email" id="email2" name="email2" class="form-input" required>
+                        <div class="error-message" id="email2-error">Valid email address is required</div>
                     </div>
                 </div>
-                
-                <button type="NEXT" class="next-button">Next</button>
-                <div class
 
+                <button type="submit" class="next-button">Next</button>
             </form>
         </div>
     </section>
@@ -658,6 +706,149 @@
         </div>
     </footer>
 
-   
+    <script>
+        // FAQ Accordion Functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const faqItems = document.querySelectorAll('.faq-item');
+            
+            faqItems.forEach(item => {
+                const question = item.querySelector('.faq-question');
+                
+                question.addEventListener('click', function() {
+                    // Close all other FAQ items
+                    faqItems.forEach(otherItem => {
+                        if (otherItem !== item) {
+                            otherItem.classList.remove('active');
+                        }
+                    });
+                    
+                    // Toggle current item
+                    item.classList.toggle('active');
+                });
+            });
+        });
+
+        // Form Validation
+        document.addEventListener('DOMContentLoaded', function() {
+            const form = document.getElementById('studyForm');
+            
+            // Validation functions
+            function validateName(name) {
+                return name.trim().length >= 2 && /^[a-zA-Z\s]+$/.test(name);
+            }
+            
+            function validateEmail(email) {
+                const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+                return emailRegex.test(email);
+            }
+            
+            function validatePhone(phone) {
+                const phoneRegex = /^[\+]?[1-9][\d]{0,15}$/;
+                const cleanPhone = phone.replace(/[\s\-\(\)]/g, '');
+                return phoneRegex.test(cleanPhone) && cleanPhone.length >= 10;
+            }
+            
+            function showError(fieldId, message) {
+                const field = document.getElementById(fieldId);
+                const formGroup = field.closest('.form-group');
+                const errorElement = document.getElementById(fieldId + '-error');
+                
+                field.classList.add('error');
+                formGroup.classList.add('error');
+                errorElement.textContent = message;
+            }
+            
+            function clearError(fieldId) {
+                const field = document.getElementById(fieldId);
+                const formGroup = field.closest('.form-group');
+                const errorElement = document.getElementById(fieldId + '-error');
+                
+                field.classList.remove('error');
+                formGroup.classList.remove('error');
+                errorElement.textContent = '';
+            }
+            
+            function validateField(fieldId, validator, errorMessage) {
+                const field = document.getElementById(fieldId);
+                const value = field.value.trim();
+                
+                if (!value) {
+                    showError(fieldId, 'This field is required');
+                    return false;
+                } else if (!validator(value)) {
+                    showError(fieldId, errorMessage);
+                    return false;
+                } else {
+                    clearError(fieldId);
+                    return true;
+                }
+            }
+            
+            // Real-time validation
+            const fields = ['firstName', 'lastName', 'phone', 'email', 'phone2', 'email2'];
+            
+            fields.forEach(fieldId => {
+                const field = document.getElementById(fieldId);
+                
+                field.addEventListener('blur', function() {
+                    if (fieldId === 'firstName' || fieldId === 'lastName') {
+                        validateField(fieldId, validateName, 'Please enter a valid name (letters only, minimum 2 characters)');
+                    } else if (fieldId === 'email' || fieldId === 'email2') {
+                        validateField(fieldId, validateEmail, 'Please enter a valid email address');
+                    } else if (fieldId === 'phone' || fieldId === 'phone2') {
+                        validateField(fieldId, validatePhone, 'Please enter a valid phone number');
+                    }
+                });
+                
+                field.addEventListener('input', function() {
+                    if (field.classList.contains('error')) {
+                        clearError(fieldId);
+                    }
+                });
+            });
+            
+            // Form submission validation
+            form.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                let isValid = true;
+                
+                // Validate all fields
+                isValid &= validateField('firstName', validateName, 'Please enter a valid first name');
+                isValid &= validateField('lastName', validateName, 'Please enter a valid last name');
+                isValid &= validateField('phone', validatePhone, 'Please enter a valid phone number');
+                isValid &= validateField('email', validateEmail, 'Please enter a valid email address');
+                isValid &= validateField('phone2', validatePhone, 'Please enter a valid phone number');
+                isValid &= validateField('email2', validateEmail, 'Please enter a valid email address');
+                
+                if (isValid) {
+                    // Check if emails and phones match
+                    const email1 = document.getElementById('email').value.trim();
+                    const email2 = document.getElementById('email2').value.trim();
+                    const phone1 = document.getElementById('phone').value.trim();
+                    const phone2 = document.getElementById('phone2').value.trim();
+                    
+                    if (email1 !== email2) {
+                        showError('email2', 'Email addresses must match');
+                        isValid = false;
+                    }
+                    
+                    if (phone1 !== phone2) {
+                        showError('phone2', 'Phone numbers must match');
+                        isValid = false;
+                    }
+                    
+                    if (isValid) {
+                        alert('Form submitted successfully! Thank you for joining the Health Rhythms study.');
+                        form.reset();
+                        // Remove any error states
+                        fields.forEach(fieldId => clearError(fieldId));
+                    }
+                }
+            });
+        });
+    </script>
+
 </body>
+
 </html>
