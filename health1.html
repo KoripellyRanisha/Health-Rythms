@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Health Rhythms</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+        }
+
+        .header {
+            position: fixed;
+            width: 100%;
+            display: flex;
+            align-items: center;
+            padding: 1rem;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            z-index: 1000;
+        }
+
+        .header-logo {
+            width: 150px;
+            height: auto;
+            margin-bottom: 60px;
+            max-width: 100%;
+        }
+
+        .hero {
+            height: 100vh;
+            width: 100%;
+            background-image: url('https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/position2_background_image_gzjir3.jpg');
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: flex-start;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.3);
+        }
+
+        .hero-content {
+            text-align: center;
+            background-image: url('https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/Path_vrskbv.png');
+            background-size: cover;
+            
+            height: 100%;
+            width: 100%;
+            z-index: 1;
+            padding: 60px 60px;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: center;
+        }
+
+        .hero-content h1 {
+            width: 495px;
+            max-width: 100%;
+            font-size: 60px;
+            color: #0a0a0a;
+            text-decoration: none solid rgb(10, 10, 10);
+            text-align: left;
+            line-height: 1.2;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.3);
+        }
+
+        .join-button {
+            background-color: #3d0200;
+            border-radius: 21px;
+            border: 0px;
+            width: 200px;
+            max-width: 100%;
+            height: 50px;
+            color: #ffffff;
+            font-size: 1.2rem;
+            font-weight: bold;
+            text-align: center;
+            cursor: pointer;
+            text-decoration: none solid rgb(255, 255, 255);
+        }
+
+        .about {
+            display: flex;
+            justify-content: space-between;
+            padding: 80px;
+            flex-wrap: wrap;
+        }
+
+        .about-content {
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            justify-content: space-between;
+            width: 65%;
+        }
+
+        .about-content img {
+            max-width: 80%;
+            height: auto;
+        }
+
+        .about-content-mobile {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            width: 35%;
+        }
+
+        .mobile-image {
+            max-width: 100%;
+            height: auto;
+        }
+
+        .about-content h1{
+            color:#3d0200;
+            font-size: 36px;
+            margin-bottom: 20px;
+        }
+
+        .about-content p{
+            font-size: 16px;
+        }
+        
+        .about-content h3{
+            color:#ff5b54;
+            font-size: 24px;
+            margin-top: 20px;
+        }
+
+        .benefits-list {
+            display: flex;
+            flex-direction: row;
+            flex-wrap: wrap;
+            width: 100%;
+            margin-top: 20px;
+        }
+
+        .benefit-item {
+            flex: 0 0 20.20%;
+            margin-bottom: 20px;
+            margin-left: 30px;
+            margin-right: 40px;
+            width: 120px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        .benefit-bg {
+            background-color: #eadad9;
+            border-radius: 42px;
+            width: 90px;
+            height: 90px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .benefit-text {
+            font-size: 1rem;
+            font-weight: bold;
+            color: #3d0200;
+        }
+
+        .join-study-button {
+            background-color: #ff5b54;
+            border-radius: 23px;
+            border: 0px;
+            width: 250px;
+            height: 50px;
+            font-weight: bold;
+            cursor: pointer;
+            color: rgb(16, 13, 13);
+            font-size: 1.1rem;
+            transition: background-color 0.3s;
+        }
+
+        .join-study-button:hover {
+            background-color: #db4a43;
+        }
+
+        .eligibility {
+            background-color: #3d0200;
+            overflow: hidden;
+        }
+            
+        .eligibility-container {
+            display: flex;
+            padding: 80px;
+            align-items: center;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+
+        .eligibility-image-container {
+            width: 50%;
+            display: flex;
+            justify-content: center;
+        }
+
+        .eligibility-image {
+            width: 500px;
+            max-width: 100%;
+            height: auto;
+        }
+
+        .eligibility-content {
+            width: 50%;
+            height: inherit;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding-left: 40px;
+        }
+
+        .eligibility-content h1 {
+            font-size: 2.5rem;
+            color: #ff5b54;
+            margin-bottom: 30px;
+        }
+        
+        .eligibility-content ul {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: auto;
+            margin-bottom: 40px;
+        }
+        
+        .eligibility-content ul li {
+            color: #ffffff;
+            margin-bottom: 15px;
+            font-size: 1.1rem;
+            list-style-type: disc;
+            margin-left: 20px;
+            line-height: 1.4;
+        }
+
+        .eligibility-content .join-study-button {
+            color: rgb(17, 17, 17);
+            align-self: flex-start;
+        }
+
+        .faq {
+            background-color: #fff;
+            padding: 4rem 2rem;
+            color: #3d0200;
+        }
+
+        .faq-container {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .faq h2 {
+            text-align: center;
+            color: #3d0200;
+            font-size: 3rem;
+            margin-bottom: 3rem;
+        }
+
+        .faq-item {
+            margin-bottom: 1.5rem;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+            background-color: #fff;
+        }
+
+        .faq-question {
+            font-size: 1.2rem;
+            font-weight: bold;
+            padding: 1rem 1.5rem;
+            color: #3d0200;
+            cursor: pointer;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background-color: #f6f5f4;
+            transition: background-color 0.3s ease;
+        }
+
+        /*.faq-question:hover {
+            background-color: #f5ece1;
+        }*/
+
+        .faq-question::after {
+            content: '';
+            width: 30px;
+            height: 30px;
+            border: 2px solid #3d0200;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            transition: transform 0.3s ease;
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23dc3545' stroke-width='3'%3E%3Cpolyline points='6,9 12,15 18,9'%3E%3C/polyline%3E%3C/svg%3E");
+            background-size: 16px 16px;
+            background-repeat: no-repeat;
+            background-position: center;
+            flex-shrink: 0;
+        }
+
+        .faq-item.active .faq-question::after {
+            transform: rotate(180deg);
+        }
+
+        .contact-form {
+            background-color: #f8f9fa;
+            padding: 4rem 2rem;
+            border-top: 1px solid rgba(61, 2, 0, 0.1);
+        }
+
+        /* Step Form Styles */
+        .form-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 40px;
+        }
+
+        .form-container h2 {
+            text-align: center;
+            font-weight: bold;
+            margin-bottom: 50px;
+            color: #3d0200;
+            font-size: 2.5rem;
+        }
+
+        /* Step indicators */
+        .step-indicators {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            margin-bottom: 50px;
+            gap: 30px;
+        }
+
+        .step {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            color: white;
+            font-size: 16px;
+        }
+
+        .step.active {
+            background-color: #3d0200;
+        }
+
+        .step.inactive {
+            background-color: #fff;
+            color:#3d0200 ;
+             
+        }
+
+        .step-line {
+            width: 200px;
+            height: 4px;
+            background-color: #e0e0e0;
+        }
+
+        /* Form styles */
+        .form-row {
+            display: flex;
+            gap: 30px;
+            margin-bottom: 30px;
+        }
+
+        .form-group {
+            flex: 1;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #333;
+            font-size: 16px;
+        }
+
+        .required {
+            color: #dc3545;
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            background-color: #fff;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: #8B2635;
+        }
+
+        .form-input::placeholder {
+            color: #999;
+        }
+
+        .next-button {
+            background-color: #ff5b54;
+            color: black;
+            padding: 12px 30px;
+            font-size: 1rem;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            display: block;
+            width: auto;
+            min-width: 120px;
+            transition: all 0.3s;
+            box-shadow: 0 4px 8px rgba(255, 91, 84, 0.3);
+            margin: 1.5rem auto 0;
+        }
+
+        .next-button:hover {
+            background-color: #3d0200;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(61, 2, 0, 0.3);
+        }
+
+        .next-button:active {
+            transform: translateY(0);
+            box-shadow: 0 2px 4px rgba(61, 2, 0, 0.3);
+        }
+       
+        .copyright {
+            background-color: #38111c;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            border-radius: 8px;
+            width: 100%;
+            max-width: 1600px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            font-size: 1.1rem;
+        }
+    </style>
+</head>
+<body>
+    <section class="hero">
+        <div class="hero-content">
+            <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/position2_logo_fgqa3w.png" class="header-logo"/>
+            <h1>A new avenue of mental health monitoring</h1>
+            <p>Join the Health Rhythms Study</p>
+            <div>
+            <button class="join-button">JOIN NOW</button>
+            </div>
+        </div>
+    </section>
+    <section class="about">
+        <div class="about-content">
+        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/position2_logo_image_divlmv.png"/>
+        <h1>What's the Health Rhythms Study?</h1>
+        <p>The Health Rhythms study is designed to monitor participants and establish a baseline for mental health. Therapy is not a complete answer, and its monitoring can be sporadic.
+
+            Health Rhythms is a way to keep track of factors that impact mental health, and to create a new way to diagnose and aid people with depression, and other ailments</p>
+            <h3>The Benefits of participating</h3>
+            <ul class="benefits-list">
+                <div class="benefit-item">
+                    <div class="benefit-bg">
+                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991974/monitoring_kfnyn3.png" class="benefit-icon"/>
+                    </div>
+                    <p class="benefit-text">Round-the-clock monitoring</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-bg">
+                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/Regular_check-ins_via_the_app_yopfk3.png" class="benefit-icon"/>
+                    </div>
+                    <p class="benefit-text">Regular check-ins via app</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-bg">
+                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/Weekly_surveys_and_checks_lbfuta.png" class="benefit-icon"/>
+                    </div>
+                    <p class="benefit-text">Weekly surveys and checks</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-bg">
+                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991974/monitoring_kfnyn3.png" class="benefit-icon"/>
+                    </div>
+                    <p class="benefit-text">Available on all mobile platforms</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-bg">
+                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991974/monitoring_kfnyn3.png" class="benefit-icon"/>
+                    </div>
+                    <p class="benefit-text">Medical grade encryption</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-bg">
+                        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991974/Personalized_results_thcyqv.png" class="benefit-icon"/>
+                    </div>
+                    <p class="benefit-text">Personalized results</p>
+                </div>
+            </ul>
+            <button class="join-study-button">JOIN THE STUDY TODAY</button>
+    </div>
+    <div class="about-content-mobile">
+        <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/mobile_image_wwttel.png" class="mobile-image"/>
+    </div>
+    </section>
+    <section class="eligibility">
+        <div class="eligibility-container">
+            <div class="eligibility-image-container">
+                <img src="https://res.cloudinary.com/dmkxsg5xs/image/upload/v1742991975/planner_list_pepbbv.png" alt="Eligibility Planner" class="eligibility-image">
+            </div>
+            <div class="eligibility-content">
+                <h1>Eligibility Criteria</h1>
+                <ul>
+                    <li>Participants are 18 years or older</li>
+                    <li>Are current residents of the United States</li>
+                    <li>Must speak English</li>
+                    <li>Self-diagnosed with depression</li>
+                    <li>Own a smartphone(IOS 15/Android 11 or higher)</li>
+                </ul>
+                <button class="join-study-button">Join the Study Today</button>
+            </div>
+        </div>
+    </section>
+    
+    <section class="faq">
+        <div class="faq-container">
+            <h2>FAQs</h2>
+            <div class="faq-item">
+                <div class="faq-question">What is the duration of the HealthRhythms study?</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What can I expect from the study?</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Why should I participate?</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What do I need to participate in the study?</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What can I expect when I participate?</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Are there risks involved in participating in this study?</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">When will I see the results of my participation?</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">How secure is my data while participating in this study?</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">Is there compensation for participating in the study?</div>
+            </div>
+            <div class="faq-item">
+                <div class="faq-question">What information will be tracked by the app?</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-form">
+        <div class="form-container">
+            <h2>Join the Health Rhythms study today</h2>
+            
+            <!-- Step Indicators -->
+            <div class="step-indicators">
+                <div class="step active">1</div>
+                <div class="step-line"></div>
+                <div class="step inactive">2</div>
+            </div>
+
+            <!-- Form -->
+            <form id="studyForm">
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="firstName">
+                            First Name <span class="required">*</span>
+                        </label>
+                        <input type="text" id="firstName" name="firstName" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="lastName">
+                            Last Name <span class="required">*</span>
+                        </label>
+                        <input type="text" id="lastName" name="lastName" class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="phone">
+                            Phone <span class="required">*</span>
+                        </label>
+                        <input type="tel" id="phone" name="phone" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email">
+                            Email Address <span class="required">*</span>
+                        </label>
+                        <input type="email" id="email" name="email" class="form-input">
+                    </div>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label class="form-label" for="phone2">
+                            Phone <span class="required">*</span>
+                        </label>
+                        <input type="tel" id="phone2" name="phone2" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label class="form-label" for="email2">
+                            Email Address <span class="required">*</span>
+                        </label>
+                        <input type="email" id="email2" name="email2" class="form-input">
+                    </div>
+                </div>
+                
+                <button type="NEXT" class="next-button">Next</button>
+                <div class
+
+            </form>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="copyright">
+            Copyright © 2024 Health Rhythms. All Rights Reserved.
+        </div>
+    </footer>
+
+   
+</body>
+</html>
